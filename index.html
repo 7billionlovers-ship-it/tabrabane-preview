@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Tabrabane Tarneit</title>
+<link rel="preload" as="image" href="dough.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: one committed dark world. Deep oven-night navy, type as neon signage, each dish owns one accent.
+   Layout: pinned scroll stage up top, then quiet stacked bands. Display = Big Shoulders, body = Barlow, labels = DM Mono. */
+:root{color-scheme:dark;--night:#060a1c;--panel:#0d1434;--line:#243061;--cream:#f5efe4;--mute:#9aa6d1;--flame:#ff7a1a;--amber:#ffc542;--basil:#3fe08a;--chilli:#ff3d55;--ice:#3fb9ff;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;--acc:var(--flame)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}a{color:inherit}h1,h2,h3,p{margin:0}h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 17px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:999px;background:var(--flame);color:#1a0a00;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.review{background:var(--amber);color:#201400;text-align:center;padding:7px 16px}
+.nav{position:sticky;top:0;z-index:30;background:rgba(6,10,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:900 24px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--flame)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--cream)}
+.status{display:flex;align-items:center;gap:7px;color:var(--mute);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.status.open i{background:var(--basil);box-shadow:0 0 10px var(--basil)}
+.nav .btn{padding:10px 16px;font-size:15px}
+@media (max-width:860px){.links,.status{display:none}.nav .btn{margin-left:auto}}
+</style>
+<div class="review mono">Preview for client review</div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Pizza <b>Tabrabane</b></a>
+  <nav class="links mono" aria-label="Sections"><a href="#story">The dough</a><a href="#deals">Deals</a><a href="#menu">Menu</a><a href="#visit">Hours &amp; visit</a></nav>
+  <span class="status mono" id="status"><i></i><span>Tarneit</span></span>
+  <a class="btn" href="https://restaurant.adakite.app/order/pizza-tabrabane-tarneit">Order now</a>
+</div></header>
+
+<style>
+.stage{position:relative;height:400vh}
+.pin{position:sticky;top:62px;height:calc(100vh - 62px);height:calc(100svh - 62px);min-height:560px;overflow:hidden;background:radial-gradient(80% 60% at 58% 48%,#111c52 0%,var(--night) 72%)}
+.pin::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,.03));box-shadow:0 0 18px var(--acc)}
+.dish{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .28s;--q:0}
+.dish.on{opacity:1;pointer-events:auto}
+.vid{position:absolute;left:50%;top:50%;width:min(1180px,92vw,150vh);aspect-ratio:16/9;transform:translate(-44%,-50%) scale(calc(.92 + var(--q)*.2));will-change:transform;
+ -webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 50%,transparent 100%)}
+.vid{background:center/cover no-repeat}.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.dish.blend .vid{mix-blend-mode:screen}
+.info{position:absolute;left:max(20px,calc(50% - 570px));top:8%;width:min(340px,calc(100% - 40px));z-index:3;transform:translateY(28px);opacity:0;transition:transform .35s,opacity .3s}
+.dish.on .info{transform:none;opacity:1}
+.num{font:900 64px/.9 var(--display);color:var(--acc)}.num small{font:500 12px var(--mono);color:var(--mute);margin-left:6px}
+.info .mono{color:var(--mute);margin:12px 0 4px}
+.info h1,.info h2{font:900 clamp(46px,7vw,72px)/.88 var(--display);text-transform:uppercase;margin:0}
+.info em{font-style:normal;color:var(--acc);display:block}
+.info p{margin-top:12px;color:#dde2f6;font-size:16px;max-width:31ch;text-shadow:0 1px 12px var(--night)}
+.more{display:inline-block;margin-top:14px;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.word{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:900 clamp(96px,23vw,300px)/.8 var(--display);text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--acc);filter:drop-shadow(0 0 14px var(--acc));white-space:nowrap;z-index:2;transform:translateX(calc((.5 - var(--q))*26%));will-change:transform}
+.picker{position:absolute;right:max(20px,calc(50% - 570px));top:9%;z-index:4;display:grid;gap:2px;width:190px}
+.picker button{all:unset;cursor:pointer;display:flex;gap:10px;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--mute)}
+.picker button[aria-current=true]{color:var(--cream);border-color:var(--acc)}
+.hint{position:absolute;left:max(20px,calc(50% - 570px));bottom:18px;color:var(--mute);z-index:3}
+@media (max-width:860px){.picker{top:auto;bottom:44px;right:auto;left:20px;display:flex;gap:6px;width:auto}.picker button{padding:0;border:0;width:26px;height:4px;background:var(--line);font-size:0}.picker button[aria-current=true]{background:var(--acc)}
+.info{top:3%}.num{font-size:44px}.info p{font-size:15px}.vid{width:150vw;top:60%;transform:translate(-50%,-50%) scale(calc(.92 + var(--q)*.2))}.word{bottom:12%}}
+</style>
+<main id="top">
+<section class="stage" id="stage" aria-label="How a Tabrabane pizza is made">
+ <div class="pin" id="pin">
+  <article class="dish on blend" style="--acc:var(--amber)">
+   <div class="vid" style="background-image:url(dough.jpg)"><video src="dough.mp4" poster="dough.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+   <div class="info"><div class="num">01<small>/ 06</small></div><div class="mono">Authentic Italian pizza · Tarneit</div><h1>It starts with <em>the dough</em></h1><p>Made fresh every day from imported Italian flour. Everything good on our menu stands on this.</p><a class="more mono" href="#menu">See the menu →</a></div>
+   <div class="word" aria-hidden="true">Dough</div>
+  </article>
+  <article class="dish" style="--acc:var(--chilli)">
+   <div class="vid" style="background-image:url(sauce.jpg)"><video src="sauce.mp4" poster="sauce.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="info"><div class="num">02<small>/ 06</small></div><div class="mono">Step two · Salsa</div><h2>Then <em>the sauce</em></h2><p>Our own tomato sauce, brightened with fresh herbs. Simple, bold and on almost everything we make.</p><a class="more mono" href="#traditional">Traditional pizzas →</a></div>
+   <div class="word" aria-hidden="true">Sauce</div>
+  </article>
+  <article class="dish blend" style="--acc:#ffe08a">
+   <div class="vid" style="background-image:url(cheese.jpg)"><video src="cheese.mp4" poster="cheese.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="info"><div class="num">03<small>/ 06</small></div><div class="mono">Step three · Formaggio</div><h2>A rain of <em>mozzarella</em></h2><p>Generous, edge to edge, and melted until it bubbles. We don't do sparse.</p><a class="more mono" href="#deals">Tonight's deals →</a></div>
+   <div class="word" aria-hidden="true">Cheese</div>
+  </article>
+  <article class="dish blend" style="--acc:var(--basil)">
+   <div class="vid" style="background-image:url(topping.jpg)"><video src="topping.mp4" poster="topping.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="info"><div class="num">04<small>/ 06</small></div><div class="mono">Step four · Condimenti</div><h2>Your pick of <em>toppings</em></h2><p>Twenty-four traditional pizzas and eleven gourmet, from Margherita to tandoori chicken and paneer tikka.</p><a class="more mono" href="#gourmet">Gourmet pizzas →</a></div>
+   <div class="word" aria-hidden="true">Toppings</div>
+  </article>
+  <article class="dish" style="--acc:var(--flame)">
+   <div class="vid" style="background-image:url(fire.jpg)"><video src="fire.mp4" poster="fire.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="info"><div class="num">05<small>/ 06</small></div><div class="mono">Step five · Forno</div><h2>Into <em>the heat</em></h2><p>Baked when you order, until the crust turns golden and the cheese starts to blister.</p><a class="more mono" href="#visit">Opening hours →</a></div>
+   <div class="word" aria-hidden="true">Fire</div>
+  </article>
+  <article class="dish blend" style="--acc:var(--ice)">
+   <div class="vid" style="background-image:url(pull.jpg)"><video src="pull.mp4" poster="pull.jpg" muted loop playsinline preload="none"></video></div>
+   <div class="info"><div class="num">06<small>/ 06</small></div><div class="mono">Dine in · Pickup · Delivery</div><h2>And then, <em>the first slice</em></h2><p>Hot from our kitchen to your table or your door, across Tarneit and the west.</p><a class="more mono" href="https://restaurant.adakite.app/order/pizza-tabrabane-tarneit">Order now →</a></div>
+   <div class="word" aria-hidden="true">Slice</div>
+  </article>
+  <div class="picker mono" id="picker" aria-label="Jump to a step"></div>
+  <div class="hint mono">Scroll to make the pizza ↓</div>
+ </div>
+</section>
+
+<style>
+.band{overflow:hidden;border-block:1px solid var(--line);background:var(--panel);padding:14px 0}
+.band div{display:flex;gap:34px;width:max-content;animation:slide 40s linear infinite;font:900 34px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.band span:nth-child(4n+1){color:var(--flame)}.band span:nth-child(4n+2){color:transparent;-webkit-text-stroke:1px var(--cream)}.band span:nth-child(4n+3){color:var(--basil)}.band span:nth-child(4n){color:var(--amber)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.story{padding-block:84px 40px}
+.manifesto{font:900 clamp(38px,7.4vw,96px)/.92 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.manifesto b{color:var(--flame)}.manifesto i{font-style:normal;color:var(--basil)}.manifesto u{text-decoration:none;color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.story .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:44px;color:#d6dcf3;max-width:900px}
+.steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 50px;scrollbar-width:thin}
+.step{flex:0 0 min(78vw,300px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.step .n{font:900 70px/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--c)}
+.step h3{font:900 34px/1 var(--display);text-transform:uppercase;color:var(--c);margin-top:10px}
+.step h3 small{font:italic 500 15px var(--body);color:var(--mute);text-transform:none;margin-left:8px}
+.step p{margin-top:8px;color:#d6dcf3;font-size:16px}
+</style>
+<div class="band" aria-hidden="true"><div>
+ <span>Dough made daily</span><span>Traditional</span><span>Gourmet</span><span>Pasta</span><span>Pickup</span><span>Delivery</span><span>Dine in</span><span>Order direct</span>
+ <span>Dough made daily</span><span>Traditional</span><span>Gourmet</span><span>Pasta</span><span>Pickup</span><span>Delivery</span><span>Dine in</span><span>Order direct</span>
+</div></div>
+
+<section class="story wrap" id="story">
+ <p class="mono" style="color:var(--mute);margin-bottom:18px">Our story · 652 Tarneit Road</p>
+ <p class="manifesto">Dough made <b>fresh every day.</b> Flour <u>imported from Italy.</u> Tomato sauce with <i>fresh herbs.</i> Toppings from <b>local suppliers.</b> One kitchen in <u>Tarneit.</u> Italian at heart, <i>made for the west.</i></p>
+ <div class="cols">
+  <p>Good pizza starts long before the oven. Ours starts with dough we make fresh every day from imported Italian flour, and a tomato sauce brightened with fresh herbs.</p>
+  <p>From there, it's your call. Keep it classic with a Margherita, or go big with tandoori chicken, paneer tikka or a full seafood catch. Traditional and gourmet, side by side, all from one Tarneit kitchen.</p>
+ </div>
+</section>
+<style>
+.sigwrap{padding:30px 0 60px;perspective:1400px}
+.sig{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc(50% - 570px)) 30px;scrollbar-width:none}
+.card3{flex:0 0 min(74vw,330px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transform:rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .15s linear;text-decoration:none}
+.card3 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card3 div{padding:16px 18px 20px;position:relative}
+.card3 .n{position:absolute;right:14px;top:-46px;font:900 64px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.card3 h3{font:900 32px/1 var(--display);text-transform:uppercase}
+.card3 p{color:var(--mute);font-size:15px;margin-top:6px}
+.card3 b{display:block;margin-top:10px;font:800 22px var(--display);color:var(--amber)}
+.mw{opacity:.22;transition:opacity .15s}.mw.lit{opacity:1}
+.rv{transform:translateY(26px);opacity:.01;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}.rv.in{transform:none;opacity:1}
+</style>
+<div class="sigwrap"><p class="wrap mono" style="color:var(--mute)">House favourites · swipe →</p>
+<div class="sig" id="sig" tabindex="0" aria-label="House favourites">
+ <a class="card3" href="#traditional"><img src="margherita.jpg" alt="Margherita pizza with basil" loading="lazy"><div><span class="n">01</span><h3>Margherita</h3><p>Tomato, mozzarella and herbs. Nowhere to hide.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#traditional"><img src="pepperoni.jpg" alt="Pepperoni pizza" loading="lazy"><div><span class="n">02</span><h3>Pepperoni</h3><p>Mild salami, edge to edge on bubbling mozzarella.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#traditional"><img src="capricciosa.jpg" alt="Capricciosa pizza with mushroom and olives" loading="lazy"><div><span class="n">03</span><h3>Capricciosa</h3><p>Shredded meat, mushroom and olives.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#pasta"><img src="carbonara.jpg" alt="Spaghetti carbonara" loading="lazy"><div><span class="n">04</span><h3>Carbonara</h3><p>Smoked meat and egg in a silky cream sauce.</p><b>$16.50</b></div></a>
+ <a class="card3" href="#pasta"><img src="bolognese.jpg" alt="Spaghetti bolognese with parmesan" loading="lazy"><div><span class="n">05</span><h3>Bolognese</h3><p>Mince in rich tomato sauce. The classic.</p><b>$16.50</b></div></a>
+ <a class="card3" href="#mains"><img src="ribs.jpg" alt="Ribs over a flaming grill" loading="lazy"><div><span class="n">06</span><h3>Lamb Ribs</h3><p>Tender ribs with chips and salad.</p><b>$21.00</b></div></a>
+ <a class="card3" href="#sides"><img src="chips.jpg" alt="Hot chips" loading="lazy"><div><span class="n">07</span><h3>Chips</h3><p>Hot and golden, small or large.</p><b>from $5.50</b></div></a>
+</div></div>
+
+<style>
+.sec{padding-block:70px}
+.sec h2.big{font:900 clamp(52px,10vw,120px)/.85 var(--display);text-transform:uppercase}
+.sec h2.big span{color:transparent;-webkit-text-stroke:1.5px var(--flame)}
+.lede{color:#d6dcf3;max-width:60ch;margin-top:14px}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:30px}
+.deal{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.deal .mono{color:var(--amber)}.deal.pick .mono{color:var(--ice)}
+.deal h3{font:800 27px/1 var(--display);text-transform:uppercase}
+.deal p{color:var(--mute);font-size:15px}.deal b{margin-top:auto;padding-top:8px;font:900 30px/1 var(--display);color:var(--cream)}
+</style>
+<section class="sec wrap" id="deals">
+ <h2 class="big">Deals <span>worth sharing</span></h2>
+ <p class="lede">Dinner sorted in one tap. Every deal comes with garlic bread or a side, and most come with a bottled drink.</p>
+ <div class="deals" id="dealGrid"></div>
+</section>
+
+<style>
+.chips{position:sticky;top:62px;z-index:20;background:rgba(6,10,28,.92);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:12px 20px;margin:26px -20px 0;scrollbar-width:none}
+.chips a{flex:none;text-decoration:none;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.chips a:hover{color:var(--cream);box-shadow:inset 0 0 0 1px var(--flame)}
+.cat{padding-top:54px;scroll-margin-top:110px}
+.cat h3{font:900 clamp(40px,7vw,72px)/.9 var(--display);text-transform:uppercase;color:var(--c,var(--flame))}
+.cat>p{color:#d6dcf3;max-width:62ch;margin-top:8px}
+.cat .note{color:var(--mute);margin-top:8px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0 34px;margin-top:20px}
+.item{padding:17px 0;border-top:1px solid var(--line)}
+.item h4{margin:0;font:800 25px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.item{display:grid;grid-template-columns:1fr auto;gap:0 14px}.item>img{grid-row:1/5;grid-column:2;width:104px;height:104px;object-fit:cover;border-radius:6px}.item>*:not(img){grid-column:1}.item h4 b{margin-left:auto;color:var(--amber);white-space:nowrap}.item h4 u{text-decoration:none;font:500 10px var(--mono);letter-spacing:.12em;color:var(--basil)}
+.cat{position:relative}.cat .ban{position:absolute;right:0;top:40px;width:min(46%,420px);height:150px;object-fit:cover;border-radius:6px;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}.cat>h3,.cat>p{position:relative}
+.item h4 s{text-decoration:none;font:500 10px var(--mono);letter-spacing:.12em;color:var(--chilli)}
+.item .d{margin-top:5px;color:var(--cream);font-size:16.5px}
+.item .i{margin-top:5px;color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tags span{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.tags .w{color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.plain{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.plain span{padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.half{margin-top:54px;border:1.5px solid var(--amber);border-radius:6px;padding:24px;display:grid;gap:8px;background:linear-gradient(90deg,rgba(255,197,66,.1) 50%,transparent 50%)}
+.half h3{font:900 44px/.9 var(--display);text-transform:uppercase;color:var(--amber)}
+</style>
+<section class="sec wrap" id="menu" style="padding-block:20px 70px">
+ <h2 class="big">The <span>menu</span></h2>
+ <p class="lede">Twenty-four traditional pizzas, eleven gourmet, and plenty more for the table. Order online, or call us on 03 9749 3093.</p>
+ <nav class="chips mono" id="chips" aria-label="Menu categories"></nav>
+ <div id="menuBody"></div>
+ <div class="half"><p class="mono" style="color:var(--mute)">Can't decide?</p><h3>Go half &amp; half</h3><p>Pick any two half-and-half pizzas on a large base, traditional, gourmet or one of each. You pay for the dearer half, plus $1.</p></div>
+</section>
+
+<style>
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.card h3{font:900 30px/1 var(--display);text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.card table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.card td{padding:6px 0;border-top:1px solid var(--line)}.card td:last-child{text-align:right}
+.card a{color:var(--flame)}
+.cta{text-align:center;padding:110px 20px;background:linear-gradient(rgba(6,10,28,.82),rgba(6,10,28,.9)),url(fire.jpg) center/cover}
+.cta h2{font:900 clamp(56px,12vw,150px)/.82 var(--display);text-transform:uppercase}
+.cta h2 span{color:transparent;-webkit-text-stroke:2px var(--flame);filter:drop-shadow(0 0 14px var(--flame))}
+.cta p{max-width:52ch;margin:18px auto 26px;color:#d6dcf3}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);font-size:15px}
+footer .wrap{display:grid;gap:10px}
+</style>
+<section class="sec wrap" id="visit">
+ <h2 class="big">Find <span>us</span></h2>
+ <div class="visit">
+  <div class="card"><h3>Opening hours</h3><table><tr><td>Monday to Friday</td><td>3 pm – 10 pm</td></tr><tr><td>Saturday</td><td>1 pm – 10 pm</td></tr><tr><td>Sunday</td><td>3 pm – 10 pm</td></tr></table></div>
+  <div class="card"><h3>Come in</h3><p>652 Tarneit Road<br>Tarneit VIC 3029</p><p style="margin-top:10px">Phone <a href="tel:+61397493093">03 9749 3093</a><br><a href="mailto:info@pizzatabrabane.com.au">info@pizzatabrabane.com.au</a></p><p style="margin-top:10px">Dine in, pickup and delivery.</p></div>
+  <div class="card"><h3>We deliver to</h3><div class="plain" style="margin-top:0"><span>Tarneit</span><span>Truganina</span><span>Werribee</span><span>Hoppers Crossing</span><span>Wyndham Vale</span><span>Williams Landing</span></div><p style="margin-top:12px;color:var(--mute);font-size:15px">The delivery fee is worked out at checkout, based on how far you are from us.</p></div>
+ </div>
+</section>
+<section class="cta">
+ <p class="mono" style="color:var(--amber);margin:0 auto 14px">Straight from our kitchen</p>
+ <h2>Order <span>direct.</span></h2>
+ <p>Order here and it comes straight to us, with no third-party mark-ups. Better value for you, and every order backs a local Tarneit business. Thank you for that.</p>
+ <div class="row"><a class="btn" href="https://restaurant.adakite.app/order/pizza-tabrabane-tarneit">Order online</a><a class="btn ghost" href="tel:+61397493093">Call 03 9749 3093</a></div>
+ <p class="mono" style="color:var(--mute);margin-top:30px">Team Pizza Tabrabane Tarneit</p>
+</section>
+</main>
+<footer><div class="wrap">
+ <div class="logo">Pizza <b>Tabrabane</b></div>
+ <div>Photos and footage are serving suggestions.</div>
+ <div>Authentic Italian pizza in Tarneit. 652 Tarneit Road, Tarneit VIC 3029 · 03 9749 3093</div>
+ <div><a href="https://www.facebook.com/PizzaTabrabane/">Facebook</a> · <a href="https://restaurant.adakite.app/order/pizza-tabrabane-tarneit">Order online</a></div>
+</div></footer>
+
+<script>
+/* ---------- content ---------- */
+// item: [name, new wording, what's on it, sizes, flags]  flags: w = whole pizza only, h = spicy, n = needs owner check
+const T='Small · Medium · Large · GF Large', G='Medium · Large · GF Large', L='Large · GF Large';
+const MENU=[
+{id:'traditional',t:'Traditional pizzas',c:'var(--flame)',p:'The ones you grew up with, made the way they should be: daily dough, our herbed tomato sauce and plenty of mozzarella.',note:'Half and half available on large, except where marked whole pizza only.',items:[
+['American','Hot salami, capsicum and onion with a shake of chilli flakes. Loud in all the right ways.','Tomato base, mozzarella, capsicum, onion, hot salami, chilli flakes',T,'h'],
+['Aussie','Shredded meat and egg over melted mozzarella. Breakfast for dinner, done properly.','Tomato base, mozzarella, shredded meat, egg',T],
+['BBQ Chicken','Lean chicken and sweet pineapple under a smoky swirl of BBQ sauce.','Tomato base, mozzarella, lean chicken, pineapple, BBQ sauce',T],
+['Butter Chicken','Everyone\'s favourite curry, rebuilt as a pizza. Rich, mellow and very hard to share.','',L,'wn'],
+['Capricciosa','Shredded meat, mushroom and olives. The Italian classic that never needs explaining.','Tomato base, mozzarella, shredded meat, mushroom, olives',T],
+['Chicken and Veggie','Chicken with mushroom, onion, capsicum and pineapple, finished with a jalapeño kick.','Tomato base, mozzarella, mushroom, onion, capsicum, chicken, pineapple, jalapeños',T,'h'],
+['Focaccia Garlic','Crushed garlic, mozzarella, oregano and basil on our daily dough. Simple, and gone in minutes.','Crushed garlic base, mozzarella, oregano, basil',T],
+['Hawaiian','Shredded meat and juicy pineapple. Sweet, salty and unapologetic.','Tomato base, mozzarella, shredded meat, pineapple',T],
+['Hot Meat Volcano','Our fieriest meat pizza. Order it when you want the heat turned all the way up.','',T,'hn'],
+['Margherita','Tomato, mozzarella and herbs. Three ingredients with nowhere to hide, so we get each one right.','Tomato base, mozzarella, herbs',T],
+['Marinara','A generous seafood mix with garlic, parsley and herbs. The coast in every slice.','Tomato base, mozzarella, seafood mix, herbs, garlic, parsley',T],
+['Meat Lovers','Shredded meat, salami and beef mince sausage, tied together with BBQ sauce. Built for big appetites.','Tomato base, mozzarella, shredded meat, salami, beef mince sausage, BBQ sauce',T],
+['Mexican','Salami, shredded meat, mushroom, capsicum and olives with a proper chilli burn.','Tomato base, mozzarella, salami, shredded meat, mushroom, capsicum, olives, chilli',T,'h'],
+['Mushroom','Mushrooms and herbs over mozzarella. Earthy, mellow and quietly brilliant.','Tomato base, mozzarella, mushroom, herbs',T],
+['Napolitana','Olives, anchovies and oregano. Salty, bold and proudly old-school.','Tomato base, mozzarella, olives, anchovies, oregano',T],
+['Nutella','Warm Nutella, fresh strawberries and a dusting of icing sugar. Dessert, by the slice.','Pizza base, Nutella, strawberries, icing sugar',T],
+['Pepperoni','Mild salami from edge to edge on bubbling mozzarella. The one everybody reaches for first.','Tomato base, mild salami, mozzarella',T],
+['Peri Peri Chicken','Chicken with a tangy peri peri bite. Bright, zesty heat that keeps you coming back.','',L,'whn'],
+['Ranch Chicken','Chicken and creamy ranch with a spicy edge. Pure comfort on a crisp crust.','',L,'whn'],
+['Sweet Chilli Chicken','Chilli chicken, sweet chilli capsicum and onion, finished with chilli flakes and a sweet chilli drizzle.','Tomato base, mozzarella, sweet chilli capsicum, chilli chicken, onion, chilli flakes, sweet chilli sauce',T,'h'],
+['Tabrabane Special','Our signature. Marinated beef mince balls and fresh parsley on our house tomato base.','Tomato base, mozzarella, marinated beef mince balls, parsley',T],
+['The Lot','Shrimp, shredded meat, salami, mushroom, capsicum, onion, olives and pineapple. Everything, all at once.','Tomato base, mozzarella, shrimp, onion, shredded meat, mushroom, salami, capsicum, olives, pineapple',T],
+['Vegetarian','Mushroom, olives, capsicum and onion with herbs. Garden-fresh and full of flavour.','Tomato base, mozzarella, mushroom, olives, capsicum, onion, herbs',T],
+['Veggie Delight','Pineapple, olives, capsicum, onion and jalapeños, finished with a swirl of pesto mayo.','Tomato base, mozzarella, pineapple, olives, capsicum, onion, herbs, jalapeños, pesto mayo',T,'h']]},
+{id:'gourmet',t:'Gourmet pizzas',c:'var(--amber)',p:'Where Italian dough meets bigger, bolder flavours. Tandoori, tikka, satay and seafood, all on the same fresh base.',items:[
+['Butter Paneer','A buttery base with Spanish onion, bull horn chilli, spicy corn salsa and smoked spicy vegan mayo. Rich, then fiery.','Butter base, Spanish onion, red bull horn chilli, smoked spicy vegan mayo, spicy corn salsa',G,'whn'],
+['Chicken Tandoori','Tandoori chicken, Spanish onion, spinach and capsicum, cooled with a swirl of yoghurt sauce.','Tomato base, mozzarella, tandoori chicken, Spanish onion, spinach, capsicum, yoghurt sauce',T],
+['Kebab','Lamb and chicken with Spanish onion and a chilli garlic sauce. Your late-night favourite, on a pizza.','Tomato sauce, lamb, chicken, Spanish onion, mozzarella, chilli garlic sauce',G,'h'],
+['Mixed Grill Meat','Lamb strips, beef mince, sausages and chicken breast with Spanish onion and cajun mayo. The whole grill, one base.','Tomato base, mozzarella, lamb strips, beef mince, sausages, chicken breast, Spanish onion, cajun mayo',T],
+['Ocean Catch','Tiger prawns, calamari and scallops with herbs and roasted capsicum. Our finest seafood pizza.','Tomato base, mozzarella, tiger prawn, calamari, scallops, herbs, roasted capsicum',L,'w'],
+['Satay Chicken','Satay chicken and Spanish onion under a rich, nutty satay sauce.','Tomato base, mozzarella, satay chicken, Spanish onion, satay sauce',T],
+['Spicy Chicken Tikka','Marinated chicken with spinach, tomato, roasted capsicum and chilli flakes, finished with garlic sauce.','Tomato sauce, marinated chicken, Spanish onion, spinach, tomato, roasted capsicum, chilli flakes, mozzarella, garlic sauce',G,'wh'],
+['Spicy Paneer Tikka','Paneer with tomato, coriander, capsicum and chilli flakes, cooled with yoghurt. Vegetarian with real fire.','Tomato sauce, tomato, coriander, capsicum, Spanish onion, paneer, chilli flakes, roasted capsicum, mozzarella, yoghurt',G,'wh'],
+['Spicy Soya Chaap','Soya chaap with Spanish onion, sweet chilli capsicum and roasted capsicum, finished with garlic sauce.','Soya chaap, Spanish onion, sweet chilli capsicum, roasted capsicum, garlic sauce',G,'h'],
+['Veggie Lover','Mushroom, sun-dried tomato, broccoli, feta, olives and roasted capsicum. Vegetables given the gourmet treatment.','Tomato base, mozzarella, mushroom, sun-dried tomato, broccoli, feta, olives, roasted capsicum, oregano',T],
+['Veggie Mediterranean','Roast mixed vegetables, mushroom and herbs. Sunshine on a pizza.','Tomato base, mozzarella, roast mixed vegetables, mushroom, herbs',T]]},
+{id:'pasta',t:'Pasta',c:'var(--basil)',p:'Proper bowls of comfort, from slow-cooked bolognese to prawns tossed in garlic and olive oil.',items:[
+['Alla Matriciana','Smoked meat, salami, capsicum and onion in tomato sauce, finished with parmesan. Smoky and satisfying.','Smoked meat, capsicum, onion, parmesan, tomato sauce, salami'],
+['Beef Lasagna','Fresh pasta sheets layered with bolognese, mozzarella and parmesan. Baked until golden.','Fresh pasta sheets, bolognese, mozzarella, parmesan'],
+['Bolognese','Mince in rich tomato sauce. The classic, exactly as it should be.','Mince, tomato sauce'],
+['Carbonara','Smoked meat and egg in a silky cream sauce with parmesan.','Smoked meat, egg, parmesan, cream sauce'],
+['Chicken Lasagna','Fresh pasta sheets layered with chicken sauce, mozzarella and parmesan. A lighter take on the favourite.','Fresh pasta sheets, chicken sauce, mozzarella, parmesan'],
+['Chilli Paneer','Paneer and pasta with a chilli kick. Italian comfort, desi attitude.','','','hn'],
+['Gamberi Spaghetti','Tiger prawns with basil, spinach, tomato and garlic, tossed in olive oil. Light, fresh and full of the sea.','Tiger prawn, basil, spinach, tomato, garlic, olive oil'],
+['House Special','Marinated lamb with onion and mushroom, finished with parmesan. Our kitchen\'s own favourite.','Marinated lamb, onion, mushroom, parmesan'],
+['Marinara Pasta','Mixed seafood with garlic and herbs in napolitana sauce, finished with parmesan.','Mixed seafood, garlic, herbs, napolitana sauce, parmesan'],
+['Mushroom Pasta','Mushrooms in cream sauce with parmesan. Soft, earthy and comforting.','Mushroom, cream sauce, parmesan'],
+['Napolitana','Tomato sauce with onion and basil. Simple, honest and always right.','Tomato sauce, onion, basil'],
+['Pesto','Basil, pine nuts and garlic with olive oil, a splash of cream and parmesan. Fresh and fragrant.','Pine nuts, basil, garlic, olive oil, cream, parmesan'],
+['Pollo Avocado','Chicken breast and avocado in a smooth cream sauce with parmesan.','Chicken breast, cream sauce, avocado, parmesan'],
+['Pollo Funghi','Chicken breast and mushroom in a parmesan cream sauce. A favourite for good reason.','Chicken breast, mushroom, parmesan cream sauce'],
+['Spicy Chicken Tikka','Chicken tikka in a cream and mushroom sauce with spring onion. Creamy first, then the spice arrives.','Chicken tikka, cream and mushroom sauce, spring onion','','h'],
+['Vegetarian Alfredo','Mushroom, capsicum, broccoli, carrot, onion and olives in napolitana sauce with parmesan.','Mushroom, capsicum, broccoli, carrot, onion, olives, napolitana sauce, parmesan']]},
+{id:'mains',t:'Main course',c:'var(--chilli)',p:'For the nights when only a full plate will do. Parmas, prawns, ribs and steak, served with all the trimmings.',items:[
+['Ancho Spiced Mexican Chicken Parmigiana','Our parma with a spicy ancho-tomato sauce. Smoky, bold and served with chips and salad.','Spicy ancho-tomato sauce, chips, salad','','h'],
+['Chef\'s Special Wings','Five grilled wings glazed in our own Tabrabane sauce, served with chips.','Five grilled wings, Tabrabane sauce, chips'],
+['Chicken Alla Funghi','Chicken in a creamy mushroom sauce, served with chips and salad.','Mushroom sauce, chips, salad'],
+['Chicken Parmigiana','The pub classic, done with care. Served with chips and salad.','Chips, salad'],
+['Chicken Schnitzel','Golden and crisp, with chips, salad and your choice of sauce.','Chips, salad, choice of sauce'],
+['Chilli Prawns','Tiger prawns and shrimp in a spicy, creamy garlic sauce, with rice, chips and salad.','Spicy creamy garlic sauce, tiger prawn, shrimp, rice, chips, salad','','h'],
+['Garlic Prawns','Tiger prawns and shrimp in a creamy garlic sauce, with rice, chips and salad.','Creamy garlic sauce, tiger prawn, shrimp, rice, chips, salad'],
+['Lamb Ribs','Tender lamb ribs, served with chips and salad. Bring an appetite.','Chips, salad'],
+['Porterhouse Steak','Porterhouse steak with chips, salad and your choice of sauce.','Chips, salad, choice of sauce']]},
+{id:'sides',t:'Sides & salads',c:'var(--ice)',p:'Something crunchy, something cheesy, something fresh. No order is complete without one.',items:[
+['Calamari Rings','Crisp calamari rings with chips and tartare sauce.','Chips, tartare sauce'],
+['Cheesy Garlic Bread','Our garlic bread under a blanket of melted cheese. Order two.',''],
+['Chicken Nuggets & Chips','Golden nuggets and hot chips. The kids\' favourite (and plenty of adults\').',''],
+['Chicken Nuggets 7 pcs','Seven golden nuggets, ready for dipping.',''],
+['Chicken Salad','Chicken with lettuce, cucumber, tomato, feta and Spanish onion in French dressing.','Chicken, lettuce, cucumber, tomato, feta, Spanish onion, French dressing'],
+['Garden Salad','Lettuce, cucumber, tomato and Spanish onion in French dressing. Crisp and clean.','Lettuce, cucumber, tomato, Spanish onion, French dressing'],
+['Garlic Bread','Warm, buttery and made for sharing. The first thing to disappear.',''],
+['Greek Salad','Lettuce, cucumber, tomato, olives, feta and Spanish onion in French dressing.','Lettuce, cucumber, tomato, olives, feta, Spanish onion, French dressing'],
+['Large Chips','A big serve of hot, golden chips for the table.',''],
+['Small Chips','Hot, golden chips. Just enough for one.',''],
+['Sweet Potato Chips','Sweet, crisp and a little bit addictive.',''],
+['Tabi Tabi Chicken','Crumbed chicken tossed in chilli sauce. Our own spicy little secret.','Crumbed chicken in chilli sauce','','h'],
+['Wedges','Seasoned wedges with sweet chilli and sour cream.','Served with sweet chilli and sour cream']]},
+{id:'sauces',t:'Sauces & dips',c:'var(--amber)',p:'For crusts, chips and everything in between. Try our own Tabrabane Sauce at least once.',plain:['Tabrabane Sauce','Garlic Dip','Peri Peri Dip','Chilli Sauce Dip','Mexican Sauce','BBQ Dip','Yoghurt Dip','Mushroom Sauce','Pepper Sauce','Gravy','Ketchup Dip']},
+{id:'drinks',t:'Drinks',c:'var(--ice)',p:'Ice-cold, in a bottle for the table or a can for one.',groups:[['Bottles',['Coke Classic 1.25L','Coke Zero 1.25L','Pepsi 1.25L','Pepsi Max 1.25L','7up 1.25L','Sprite 1.25L','Solo 1.25L','Mt Dew 1.25L','Fanta','Raspberry','Mango 1L','Holsten','Water 500ml']],['Cans',['Coke Classic','Coke Zero','Pepsi','Pepsi Max','7up','Sprite','Solo','Fanta','Mt Dew','Red Bull','Vimto']]]},
+{id:'dessert',t:'Dessert',c:'#ff7ac8',p:'Finish on something sweet. For a dessert to share, see the Nutella pizza under Traditional.',items:[
+['Chocolate Mousse','Light, smooth and deeply chocolatey. The right way to end the night.','']]}
+];
+const DEALS=[
+['Deal 1','Two classics, sorted','Garlic bread, 2 large traditional pizzas, bottled drink'],
+['Deal 2','Pizza night meets pasta night','Large traditional pizza, pasta, bottled drink'],
+['Deal 3','Garlic on the side','Large traditional pizza, small Focaccia Garlic, bottled drink'],
+['Deal 4','One classic, one gourmet','Garlic bread, large traditional, large gourmet, bottled drink'],
+['Deal 5','Gourmet night in','Garlic bread, 2 large gourmet pizzas, bottled drink'],
+['Deal 6','Feeds the whole lounge room','Garlic bread, 3 large traditional pizzas, bottled drink'],
+['Deal 7','Dinner for one, done right','Garlic bread, large traditional pizza, bottled drink'],
+['Deal 8','Treat yourself','Garlic bread, large gourmet pizza, bottled drink'],
+['Pickup & dine-in','The double','2 large traditional pizzas, garlic bread',1],
+['Pickup & dine-in','The double, with a drink','2 large traditional pizzas, garlic bread, drink',1],
+['Pickup & dine-in','The party starter','3 large traditional pizzas, garlic bread',1],
+['Pickup & dine-in','Gourmet for two','2 large gourmet pizzas, garlic bread',1],
+['Pickup & dine-in','Best of both','1 gourmet pizza, 1 traditional pizza, garlic bread',1]];
+
+
+const PRC={traditional:[10.5,{'Peri Peri Chicken':18.5,'Ranch Chicken':19.5,'Butter Chicken':19.5},1],gourmet:[13,{'Butter Paneer':15,'Spicy Paneer Tikka':15,'Spicy Chicken Tikka':15,'Spicy Soya Chaap':15,'Kebab':15,'Ocean Catch':19},1],pasta:[16.5,{'Gamberi Spaghetti':17,'Spicy Chicken Tikka':17,'Chilli Paneer':17}],
+mains:[0,{'Chicken Schnitzel':22,'Chicken Parmigiana':19,'Chicken Alla Funghi':20,'Lamb Ribs':21,'Porterhouse Steak':28,'Garlic Prawns':23,'Chilli Prawns':23,"Chef's Special Wings":16,'Ancho Spiced Mexican Chicken Parmigiana':21}],
+sides:[0,{'Small Chips':5.5,'Large Chips':9.5,'Garlic Bread':4.5,'Sweet Potato Chips':9,'Cheesy Garlic Bread':6,'Chicken Nuggets 7 pcs':8,'Chicken Nuggets & Chips':12,'Wedges':10.5,'Calamari Rings':12,'Tabi Tabi Chicken':10,'Garden Salad':6,'Greek Salad':7.5,'Chicken Salad':9.5}],dessert:[5.5,{}],
+sauces:[1.5,{'Mushroom Sauce':7,'Tabrabane Sauce':7,'Mexican Sauce':6,'Pepper Sauce':6,'Gravy':6}],Bottles:[4.5,{'Water 500ml':2,'Holsten':3.5}],Cans:[2.5,{'Red Bull':3.5,'Vimto':2}]};
+const VEG={traditional:['Margherita','Vegetarian','Veggie Delight','Mushroom','Focaccia Garlic','Nutella'],gourmet:['Veggie Lover','Veggie Mediterranean','Butter Paneer','Spicy Paneer Tikka','Spicy Soya Chaap'],pasta:['Napolitana','Vegetarian Alfredo','Mushroom Pasta','Pesto','Chilli Paneer'],sides:['Garlic Bread','Cheesy Garlic Bread','Garden Salad','Greek Salad'],dessert:['Chocolate Mousse']};
+const PIC={'traditional|Margherita':'margherita','traditional|Pepperoni':'pepperoni','traditional|Capricciosa':'capricciosa','pasta|Bolognese':'bolognese','pasta|Carbonara':'carbonara','pasta|Napolitana':'napolitana','mains|Lamb Ribs':'ribs','mains|Porterhouse Steak':'steak','sides|Chicken Nuggets 7 pcs':'nuggets','sides|Large Chips':'chips'};
+const BAN={traditional:'slice',pasta:'carbonara',mains:'ribs',sides:'salad'};
+const money=(k,n)=>{const c=PRC[k];if(!c)return'';const v=c[1][n]??c[0];return v?(c[2]?'from ':'')+'$'+v.toFixed(2):''};
+const DP=[39,35,30,42,44,55,26,27,35,38,52,39,37];
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('dealGrid').append(...DEALS.map((d,i)=>el(`<div class="deal${d[3]?' pick':''}"><span class="mono">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><b>$${DP[i]}</b></div>`)));
+const body=document.getElementById('menuBody'),chips=document.getElementById('chips');
+MENU.forEach(c=>{
+  chips.append(el(`<a href="#${c.id}">${c.t}</a>`));
+  let h=`<section class="cat" id="${c.id}" style="--c:${c.c}"><h3>${esc(c.t)}</h3><p>${c.p}</p>${c.note?`<p class="note mono">${c.note}</p>`:''}`;
+  if(BAN[c.id])h+=`<img class="ban" src="${BAN[c.id]}.jpg" alt="" loading="lazy">`;
+  if(c.items)h+='<div class="items">'+c.items.map(([n,d,i,s,f=''])=>{const pic=PIC[c.id+'|'+n];return `<div class="item rv">${pic?`<img src="${pic}.jpg" alt="${esc(n)}" loading="lazy">`:''}<h4>${esc(n)}${(VEG[c.id]||[]).includes(n)?' <u>VEG</u>':''}${f.includes('h')?' <s>SPICY</s>':''}<b>${money(c.id,n)}</b></h4><p class="d">${d}</p>${i?`<p class="i">${i}</p>`:''}<div class="tags">${s?s.split(' · ').map(x=>`<span>${x}</span>`).join(''):''}${f.includes('w')?'<span class="w">Whole pizza only</span>':''}</div></div>`}).join('')+'</div>';
+  if(c.plain)h+='<div class="plain">'+c.plain.map(x=>`<span>${x} · ${money(c.id,x)}</span>`).join('')+'</div>';
+  if(c.groups)h+=c.groups.map(g=>`<p class="note mono" style="margin-top:20px">${g[0]}</p><div class="plain" style="margin-top:8px">${g[1].map(x=>`<span>${x} · ${money(g[0],x)}</span>`).join('')}</div>`).join('');
+  body.append(el(h+'</section>'));
+});
+
+/* ---------- open / closed, Melbourne time ---------- */
+(function(){try{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const now=+p.hour+ +p.minute/60, open=p.weekday==='Sat'?13:15, s=document.getElementById('status');
+  if(now>=open&&now<22){s.classList.add('open');s.lastElementChild.textContent='Open now · until 10 pm'}
+  else s.lastElementChild.textContent=now<open?`Opens today at ${open-12} pm`:'Closed · opens tomorrow';
+}catch(e){}})();
+
+/* ---------- scroll stage: scenes switch and move with the scroll ---------- */
+(function(){
+  const stage=document.getElementById('stage'),pin=document.getElementById('pin'),dishes=[...pin.querySelectorAll('.dish')],picker=document.getElementById('picker'),N=dishes.length;
+  let cur=-1;
+  dishes.forEach((d,i)=>{const b=el(`<button type="button"><span>0${i+1}</span><span>${d.querySelector('.word').textContent}</span></button>`);
+    b.onclick=()=>{const top=stage.getBoundingClientRect().top+scrollY,span=stage.offsetHeight-pin.offsetHeight;scrollTo({top:top+span*(i+.5)/N,behavior:'smooth'})};picker.append(b)});
+  let set=i=>{cur=i;dishes.forEach((d,k)=>{d.classList.toggle('on',k===i);const v=d.querySelector('video');if(k===i){const p=v.play();p&&p.catch(()=>{})}else v.pause()});
+    [...picker.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));pin.style.setProperty('--acc',getComputedStyle(dishes[i]).getPropertyValue('--acc'))};
+  const tick=()=>{const r=stage.getBoundingClientRect(),span=stage.offsetHeight-pin.offsetHeight,p=Math.min(1,Math.max(0,(62-r.top)/span));
+    pin.style.setProperty('--p',Math.max(.03,p));const x=Math.min(N-.0001,p*N),i=Math.floor(x);if(i!==cur)set(i);dishes[i].style.setProperty('--q',(x-i).toFixed(3))};
+  const warm=i=>{const v=dishes[i]&&dishes[i].querySelector('video');if(v&&v.preload!=='auto'){v.preload='auto';v.load()}};
+  const set0=set;set=i=>{set0(i);warm(i+1)};
+  // poll every frame so the stage follows the scroll even where scroll events are not delivered
+  let last=null;const loop=()=>{const t=stage.getBoundingClientRect().top;if(t!==last){last=t;tick()}requestAnimationFrame(loop)};
+  document.addEventListener('scroll',tick,{passive:true,capture:true});addEventListener('resize',tick);tick();requestAnimationFrame(loop);
+})();
+/* ---------- manifesto lights up word by word ---------- */
+(function(){const m=document.querySelector('.manifesto');if(!m)return;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const sp=document.createElement('span');sp.className='mw';sp.textContent=w;f.append(sp)});c.replaceWith(f)}else walk(c)})};
+  walk(m);const ws=[...m.querySelectorAll('.mw')];
+  const t=()=>{const r=m.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<p))};
+  document.addEventListener('scroll',t,{passive:true,capture:true});t();setInterval(t,250)})();
+/* ---------- favourites: cards tilt as they pass ---------- */
+(function(){const s=document.getElementById('sig');if(!s)return;const cs=[...s.children];
+  const t=()=>{const mid=s.getBoundingClientRect().left+s.clientWidth/2;cs.forEach(c=>{const r=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/s.clientWidth));c.style.setProperty('--ry',(-d*28).toFixed(1)+'deg');c.style.setProperty('--tz',(-Math.abs(d)*90).toFixed(0)+'px')})};
+  s.addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()})();
+/* ---------- gentle rise-in for menu rows ---------- */
+(function(){const els=document.querySelectorAll('.rv,.deal,.card');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>{e.classList.add('rv');io.observe(e)});setTimeout(()=>els.forEach(e=>e.classList.add('in')),4000)})();
+</script>
+
+</body>
+</html>
