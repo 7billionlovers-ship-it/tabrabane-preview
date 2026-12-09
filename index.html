@@ -143,9 +143,9 @@ main{overflow-x:clip}a{color:inherit}h1,h2,h3,p{margin:0}h2,h3{text-wrap:balance
  </div>
 </section>
 <style>
-.sigwrap{padding:30px 0 60px;perspective:1400px}
-.sig{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc(50% - 570px)) 30px;scrollbar-width:none}
-.card3{flex:0 0 min(74vw,330px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transform:rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .15s linear;text-decoration:none}
+.sigwrap{padding:30px 0 60px}
+.sig{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:20px max(20px,calc(50% - 570px)) 30px;scrollbar-width:none}
+.card3{flex:0 0 min(74vw,330px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;contain:layout paint;text-decoration:none}
 .card3 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .card3 div{padding:16px 18px 20px;position:relative}
 .card3 .n{position:absolute;right:14px;top:-46px;font:900 64px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--cream)}
@@ -157,13 +157,13 @@ main{overflow-x:clip}a{color:inherit}h1,h2,h3,p{margin:0}h2,h3{text-wrap:balance
 </style>
 <div class="sigwrap"><p class="wrap mono" style="color:var(--mute)">House favourites · swipe →</p>
 <div class="sig" id="sig" tabindex="0" aria-label="House favourites">
- <a class="card3" href="#traditional"><img src="margherita.jpg" alt="Margherita pizza with basil" loading="lazy"><div><span class="n">01</span><h3>Margherita</h3><p>Tomato, mozzarella and herbs. Nowhere to hide.</p><b>from $10.50</b></div></a>
- <a class="card3" href="#traditional"><img src="pepperoni.jpg" alt="Pepperoni pizza" loading="lazy"><div><span class="n">02</span><h3>Pepperoni</h3><p>Mild salami, edge to edge on bubbling mozzarella.</p><b>from $10.50</b></div></a>
- <a class="card3" href="#traditional"><img src="capricciosa.jpg" alt="Capricciosa pizza with mushroom and olives" loading="lazy"><div><span class="n">03</span><h3>Capricciosa</h3><p>Shredded meat, mushroom and olives.</p><b>from $10.50</b></div></a>
- <a class="card3" href="#pasta"><img src="carbonara.jpg" alt="Spaghetti carbonara" loading="lazy"><div><span class="n">04</span><h3>Carbonara</h3><p>Smoked meat and egg in a silky cream sauce.</p><b>$16.50</b></div></a>
- <a class="card3" href="#pasta"><img src="bolognese.jpg" alt="Spaghetti bolognese with parmesan" loading="lazy"><div><span class="n">05</span><h3>Bolognese</h3><p>Mince in rich tomato sauce. The classic.</p><b>$16.50</b></div></a>
- <a class="card3" href="#mains"><img src="ribs.jpg" alt="Ribs over a flaming grill" loading="lazy"><div><span class="n">06</span><h3>Lamb Ribs</h3><p>Tender ribs with chips and salad.</p><b>$21.00</b></div></a>
- <a class="card3" href="#sides"><img src="chips.jpg" alt="Hot chips" loading="lazy"><div><span class="n">07</span><h3>Chips</h3><p>Hot and golden, small or large.</p><b>from $5.50</b></div></a>
+ <a class="card3" href="#traditional"><img src="margherita.jpg" alt="Margherita pizza with basil" loading="lazy" decoding="async"><div><span class="n">01</span><h3>Margherita</h3><p>Tomato, mozzarella and herbs. Nowhere to hide.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#traditional"><img src="pepperoni.jpg" alt="Pepperoni pizza" loading="lazy" decoding="async"><div><span class="n">02</span><h3>Pepperoni</h3><p>Mild salami, edge to edge on bubbling mozzarella.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#traditional"><img src="capricciosa.jpg" alt="Capricciosa pizza with mushroom and olives" loading="lazy" decoding="async"><div><span class="n">03</span><h3>Capricciosa</h3><p>Shredded meat, mushroom and olives.</p><b>from $10.50</b></div></a>
+ <a class="card3" href="#pasta"><img src="carbonara.jpg" alt="Spaghetti carbonara" loading="lazy" decoding="async"><div><span class="n">04</span><h3>Carbonara</h3><p>Smoked meat and egg in a silky cream sauce.</p><b>$16.50</b></div></a>
+ <a class="card3" href="#pasta"><img src="bolognese.jpg" alt="Spaghetti bolognese with parmesan" loading="lazy" decoding="async"><div><span class="n">05</span><h3>Bolognese</h3><p>Mince in rich tomato sauce. The classic.</p><b>$16.50</b></div></a>
+ <a class="card3" href="#mains"><img src="ribs.jpg" alt="Ribs over a flaming grill" loading="lazy" decoding="async"><div><span class="n">06</span><h3>Lamb Ribs</h3><p>Tender ribs with chips and salad.</p><b>$21.00</b></div></a>
+ <a class="card3" href="#sides"><img src="chips.jpg" alt="Hot chips" loading="lazy" decoding="async"><div><span class="n">07</span><h3>Chips</h3><p>Hot and golden, small or large.</p><b>from $5.50</b></div></a>
 </div></div>
 
 <style>
@@ -409,10 +409,6 @@ MENU.forEach(c=>{
   walk(m);const ws=[...m.querySelectorAll('.mw')];
   const t=()=>{const r=m.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<p))};
   document.addEventListener('scroll',t,{passive:true,capture:true});t();setInterval(t,250)})();
-/* ---------- favourites: cards tilt as they pass ---------- */
-(function(){const s=document.getElementById('sig');if(!s)return;const cs=[...s.children];
-  const t=()=>{const mid=s.getBoundingClientRect().left+s.clientWidth/2;cs.forEach(c=>{const r=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/s.clientWidth));c.style.setProperty('--ry',(-d*28).toFixed(1)+'deg');c.style.setProperty('--tz',(-Math.abs(d)*90).toFixed(0)+'px')})};
-  s.addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()})();
 /* ---------- gentle rise-in for menu rows ---------- */
 (function(){const els=document.querySelectorAll('.rv,.deal,.card');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
